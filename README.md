@@ -16,25 +16,61 @@ This package follows simulated protons through the Mark II and Mark III traps, o
 
 The magnetic field and beam image in this repository are **synthetic**. The Mark II electrode dimensions are the published ones from Nico et al. (2005). The numbers below show how the simulation behaves. They are not experimental lifetime results.
 
-## Ten thousand decays
+## Start with the beam
 
-I grounded five electrodes, put 800 V on the three electrodes at each end, and released 10,000 protons along 400 mm of beam.
+Every simulated proton begins somewhere inside the neutron beam, so the first job is a clean picture of that beam. The image sits on a background that slopes across the detector. I fit a plane to the border of the image and subtract it.
+
+| Fitted background | Beam after subtraction |
+| --- | --- |
+| [![Sloping background plane fitted to the beam image](docs/screenshots/beam-background.png)](docs/screenshots/beam-background.png) | [![Two-dimensional beam image after background subtraction](docs/screenshots/corrected-beam.png)](docs/screenshots/corrected-beam.png) |
+
+What remains is averaged in rings around the center. That profile decides how far from the axis a proton is born. The neutron decay spectrum decides how much energy it gets, up to about 751 eV.
+
+| Beam intensity against radius | Proton recoil energy |
+| --- | --- |
+| [![Mean beam intensity against radius](docs/screenshots/radial-profile.png)](docs/screenshots/radial-profile.png) | [![Recoil energy spectrum of protons from neutron decay](docs/screenshots/recoil-spectrum.png)](docs/screenshots/recoil-spectrum.png) |
+
+## Add the magnet and the electrodes
+
+The field holds near 4.57 T through most of the trap and drops toward the ends. Watch the lines on the right close in as the field grows stronger.
+
+| Field along the axis | Field lines |
+| --- | --- |
+| [![Magnetic field magnitude along the axis](docs/screenshots/field-magnitude.png)](docs/screenshots/field-magnitude.png) | [![Nine magnetic field lines through the trap](docs/screenshots/field-lines.png)](docs/screenshots/field-lines.png) |
+
+Three electrodes at each end sit at 800 V and make two hills. A proton born in the middle of the valley between them does not have enough energy to climb out.
+
+<p align="center"><img src="docs/screenshots/potential-3d.png" width="560" alt="Electrostatic potential of the Mark II trap drawn in three dimensions"></p>
+
+## Release ten thousand protons
+
+I grounded five electrodes and released 10,000 protons along 400 mm of beam. On the left, darker red means more decays in the same spot. On the right, each dot is one decay.
+
+| Seen along the beam | Seen from the side |
+| --- | --- |
+| [![Birth positions in the transverse plane](docs/screenshots/birth-plane.png)](docs/screenshots/birth-plane.png) | [![Birth positions in three dimensions](docs/screenshots/births-3d.png)](docs/screenshots/births-3d.png) |
 
 | Decay vertices | Trapped | Escaped upstream | Escaped downstream | Unresolved | Trapped fraction |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 10,000 | 3,294 | 2,139 | 4,567 | 0 | 0.3294 ± 0.0047 |
 
-Where a proton is born decides most of its fate. These are the protons that escaped:
+Where a proton is born decides most of its fate. The empty band in the left picture is the trap.
 
-![Birth positions of escaped protons, with an empty band between about 190 and 300 mm](docs/screenshots/births-escaped.png)
+| Protons that escaped | Protons that stayed |
+| --- | --- |
+| [![Birth positions of escaped protons, with an empty band between about 190 and 300 mm](docs/screenshots/births-escaped.png)](docs/screenshots/births-escaped.png) | [![Birth positions of trapped protons, thinning out below 185 mm and above 315 mm](docs/screenshots/births-trapped.png)](docs/screenshots/births-trapped.png) |
 
-The empty band is the trap. These are the ones that stayed:
+The two pictures overlap at the edges of that band. A proton born on the slope of a hill already carries some electric potential energy, so its recoil energy and direction decide whether it gets out. This is where the straight line starts to bend.
 
-![Birth positions of trapped protons, thinning out below 185 mm and above 315 mm](docs/screenshots/births-trapped.png)
+## Follow one that got away
 
-The two pictures overlap at the edges. A proton born on the slope of the mirror or the door already carries some electric potential energy, so its recoil energy and direction decide whether it gets out. The end regions are where the straight line starts to bend, and most of this code exists to treat them carefully.
+Event 1 was born on top of the mirror. It rolled into the valley, crossed it, climbed the door with about 145 eV to spare and left 0.86 microseconds later.
 
-![Electrostatic potential of the Mark II trap drawn in three dimensions](docs/screenshots/potential-3d.png)
+| Position | Energy |
+| --- | --- |
+| [![Guiding center position of event 1 against time](docs/screenshots/guiding-center-path.png)](docs/screenshots/guiding-center-path.png) | [![Total, parallel, transverse and electric energy of event 1 against time](docs/screenshots/energy-balance.png)](docs/screenshots/energy-balance.png) |
+
+The [screenshot tour](docs/Screenshots.md) has the rest, including the settings window and the run log.
 
 ## Run it yourself
 
