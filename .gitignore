@@ -1,0 +1,13 @@
+.DS_Store
+*.pxp
+*.uxp
+*.ibw
+*.itx
+*.tif
+*.tiff
+*.csv
+*.zip
+*.tsv
+!/Nico2005.tsv
+exports/
+private/
