@@ -1,0 +1,6 @@
+# Keep the procedure and inputs byte for byte so the checksums hold
+*.ipf -text
+Inputs/*.txt -text
+Nico2005.tsv -text
+*.md text eol=lf
+*.png binary
