@@ -15,7 +15,7 @@ Each biased group is a band on the wall of a cylinder with radius $R$. For a ban
 $$
 \phi(r,z)=\frac{2V}{\pi}\int_0^\infty
 \frac{I_0(kr)}{I_0(kR)}
-\frac{\cos\left[k\left(z-\frac{a+b}{2}\right)\right]\sin\left[\frac{k(b-a)}{2}\right]}{k}\,dk
+\frac{\cos\left[k\left(z-\frac{a+b}{2}\right)\right]\sin\left[\frac{k(b-a)}{2}\right]}{k}dk
 $$
 
 The mirror and door add linearly, so they can have different voltages. The integral runs to 32 mm⁻¹ in steps of 0.005 mm⁻¹. More than one bore radius away from both bands, the potential is tiny and the integral loses precision. There the program sums 16 decaying Bessel terms instead. It stops if any grid value is negative, nonfinite or above the applied voltage.
