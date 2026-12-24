@@ -1,6 +1,6 @@
 # From one decay to a correction factor
 
-[Project overview](README.md) | [Numerical checks](docs/Checks.md) | [Python edition](https://github.com/ripan711/proton-trap-simulator/blob/HEAD/METHODS.md)
+[Project overview](README.md) | [Numerical checks](docs/Checks.md) | [Python edition](https://github.com/ripan711/proton-trap-simulator-python/blob/HEAD/METHODS.md)
 
 ## Geometry
 
