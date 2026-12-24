@@ -1,8 +1,8 @@
-# Following ten thousand protons
+# Screenshots
 
 [Project overview](../README.md) | [Using the panel](Panel.md) | [Methods](../METHODS.md)
 
-These pictures come from Igor Pro on a Mac. They show the Mark II trap with five grounded electrodes, 800 V on both ends, a half-angle of 2.1 mrad and seed 711. The field and beam are synthetic.
+I took these screenshots in Igor Pro on a Mac. They show the Mark II trap with five grounded electrodes, 800 V on both ends, a half-angle of 2.1 mrad and seed 711. The field and beam are synthetic.
 
 ## Build the trap
 
@@ -28,11 +28,11 @@ The image sits on a sloping background. I fit a plane to the border, subtract it
 
 | Fitted background | Beam after subtraction |
 | --- | --- |
-| [![Sloping background plane](screenshots/beam-background.png)](screenshots/beam-background.png) | [![Corrected beam image](screenshots/corrected-beam.png)](screenshots/corrected-beam.png) |
+| [![Sloping background plane fitted to the beam image](screenshots/beam-background.png)](screenshots/beam-background.png) | [![Two-dimensional beam image after background subtraction](screenshots/corrected-beam.png)](screenshots/corrected-beam.png) |
 
 [![Mean intensity against radius](screenshots/radial-profile.png)](screenshots/radial-profile.png)
 
-## Where the protons start
+## Starting points
 
 The recoil spectrum ends near 751 eV, below the 800 V barriers. A proton born in the middle of the well cannot climb out.
 
@@ -48,7 +48,7 @@ Neutrons travel from high z to low z. The beam widens on the way, which is why t
 
 [![Birth positions in three dimensions](screenshots/births-3d.png)](screenshots/births-3d.png)
 
-## Who stays and who leaves
+## Trapped and escaped protons
 
 | Trapped | Escaped |
 | --- | --- |
@@ -56,17 +56,17 @@ Neutrons travel from high z to low z. The beam widens on the way, which is why t
 
 The horizontal scales differ. The trapped plot covers only the well and its edges. Between roughly 165 and 195 mm, and again between 295 and 330 mm, some protons are kept and others are lost.
 
-## One proton that got away
+## One escaped proton
 
-Event 1 is born near z = 150 mm, right on top of the mirror. It has about 300 eV of kinetic energy, half of it along the axis, and nearly 800 eV of electric potential energy. It rolls down into the well, crosses it with more than 900 eV along the axis, climbs the door with about 145 eV to spare and leaves upstream. The trip takes 0.86 microseconds.
+Event 1 is born near z = 150 mm, on top of the mirror hill. It has about 300 eV of kinetic energy, half of it along the axis, and nearly 800 eV of electric potential energy. It rolls down into the well, crosses it with more than 900 eV along the axis, climbs the door with about 145 eV to spare and leaves upstream. The trip takes 0.86 microseconds.
 
 | Position | Energy |
 | --- | --- |
 | [![Guiding center position against time](screenshots/guiding-center-path.png)](screenshots/guiding-center-path.png) | [![Total, parallel, transverse and electric energy against time](screenshots/energy-balance.png)](screenshots/energy-balance.png) |
 
-The total stays flat while the parallel and electric energies trade places.
+The total stays constant. The electric energy turns into parallel energy on the way down and back again on the way up.
 
-## The scans
+## Length and position scans
 
 The length scan moves the mirror. The position scan moves the whole well. The dotted line in each is an unweighted straight line drawn to guide the eye.
 
@@ -74,7 +74,7 @@ The length scan moves the mirror. The position scan moves the whole well. The do
 
 [![Position scan with five grounded electrodes](screenshots/position-scan.png)](screenshots/position-scan.png)
 
-## Every calculation leaves a row
+## Run log
 
 The log lists the electrodes used as door, ground and mirror in each run. Row 0 is the 10,000-proton sample. Rows 1 to 16 are the length scan, with an ideal reference after each length. Rows 17 to 22 are the position scan.
 
