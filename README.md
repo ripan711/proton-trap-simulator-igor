@@ -11,7 +11,9 @@ I developed this Igor Pro package to calculate those departures and the neutron 
 
 [Screenshots](docs/Screenshots.md) · [Using the panel](docs/Panel.md) · [Equations and assumptions](METHODS.md) · [Numerical checks](docs/Checks.md)
 
-![Igor panel with a length scan of the Mark II trap from three to ten grounded electrodes](docs/screenshots/length-scan.png)
+<p align="center"><a href="docs/screenshots/potential-3d.png"><img src="docs/screenshots/potential-3d.png" width="760" alt="Electrostatic potential of the Mark II trap in three dimensions"></a></p>
+
+The electric potential inside the Mark II trap. The protons are held in the valley between the two hills.
 
 ## At a glance
 
@@ -30,15 +32,21 @@ I developed this Igor Pro package to calculate those departures and the neutron 
 
 I used the Mark II dimensions from [Nico et al.](Nico2005.tsv) with five grounded electrodes and 800 V on both ends. Case 5 samples a divergent beam and follows the calculated magnetic field. The public example uses **synthetic field maps and a synthetic beam image**. The count below illustrates the simulation and carries no experimental lifetime result.
 
+<p align="center"><a href="docs/screenshots/model-settings.png"><img src="docs/screenshots/model-settings.png" width="640" alt="Model settings window with the electrode, beam and integration controls"></a></p>
+
+These are the settings I used. The top group sets the electrode lengths and the bore radius, the middle one controls how the beam image is cleaned and sampled, and the bottom one sets the beam divergence and the integration. The trap, the voltages and the number of protons are on the main panel.
+
 | Decay vertices | Trapped | Escaped upstream | Escaped downstream | Unresolved | Trapped fraction |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 10,000 | 3,294 | 2,139 | 4,567 | 0 | 0.3294 ± 0.0047 |
 
-<p align="center"><a href="docs/screenshots/births-3d.png"><img src="docs/screenshots/births-3d.png" width="720" alt="Birth positions of 10,000 protons in three dimensions"></a></p>
-
-Each point is the place where one of the 10,000 protons was born. The transverse scale is enlarged.
-
 All the graphs on this page were made in Igor.
+
+| Where 10,000 protons were born | The same protons seen along the beam |
+| --- | --- |
+| [![Birth positions of 10,000 protons in three dimensions](docs/screenshots/births-3d.png)](docs/screenshots/births-3d.png) | [![Birth positions across the beam](docs/screenshots/birth-plane.png)](docs/screenshots/birth-plane.png) |
+
+On the left, each point is the place where one proton was born, with the transverse scale enlarged. On the right, the darker pixels hold more protons.
 
 ## How the simulation works
 
@@ -46,7 +54,9 @@ All the graphs on this page were made in Igor.
 
 Three electrodes at each end sit at 800 V and the five between them are grounded. This makes a flat valley with a hill on either side. The upstream hill is the door and the downstream one is the mirror. A proton from neutron decay has at most 751 eV, so one born on the valley floor cannot climb out.
 
-<p align="center"><a href="docs/screenshots/potential-3d.png"><img src="docs/screenshots/potential-3d.png" width="680" alt="Electrostatic potential of the Mark II trap in three dimensions"></a></p>
+[![Igor panel with the axial potential and the positions of the mirror and the door](docs/screenshots/panel-model-ready.png)](docs/screenshots/panel-model-ready.png)
+
+The panel gives the exact positions of the two ends. The solid curve is the potential on the axis and the dotted one is 4 mm away from it.
 
 The magnetic field keeps the protons close to the axis. It stays near 4.57 T through the trap and falls toward both ends of the map. The field lines on the right spread apart where the field is weaker.
 
@@ -88,7 +98,9 @@ The electric energy turns into parallel energy as the proton comes down the firs
 
 ### Measure the nonlinearity
 
-The length scan is the main use of the program. It covers eight trap lengths, from three to ten grounded electrodes. The door stays fixed and the mirror moves to smaller z as the trap gets longer. The result is in the panel at the top of this page. The trapped fraction rises from about 0.23 to 0.61 and the points sit close to a straight line. The small distances from the line contain the nonlinearity along with the statistical error.
+[![Igor panel with a length scan of the Mark II trap from three to ten grounded electrodes](docs/screenshots/length-scan.png)](docs/screenshots/length-scan.png)
+
+The length scan is the main use of the program. It covers eight trap lengths, from three to ten grounded electrodes. The door stays fixed and the mirror moves to smaller z as the trap gets longer. The trapped fraction rises from about 0.23 to 0.61 and the points sit close to a straight line. The small distances from the line contain the nonlinearity along with the statistical error.
 
 Each length is run again with an ideal trap, which has nominal dimensions, a line beam and a uniform field. The correction factor is the ideal trapped fraction divided by the simulated one. The factors can then be applied to measured count ratios to find the change in lifetime.
 
