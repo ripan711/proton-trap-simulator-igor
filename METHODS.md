@@ -6,7 +6,7 @@
 
 Electrode 1 is upstream and z increases upstream. The program starts from the downstream face of the last electrode, at 22 mm for Mark II and 25.4 mm for Mark III, and adds each length and spacer until it reaches electrode 1. A length scan fixes the door and moves the mirror toward smaller z.
 
-![Field, potential, electrode layout and beam for the Mark II trap](overview.png)
+![Igor panel with the axial potential and the positions of the mirror and door](docs/screenshots/panel-model-ready.png)
 
 ## Electric potential
 
