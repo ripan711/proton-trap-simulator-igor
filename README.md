@@ -1,138 +1,148 @@
 # Proton trap nonlinearity in Igor Pro
-
 Ripan Biswas | Igor Pro 9 | Version 1.3.2
 
 How does trap nonlinearity affect the measured free neutron lifetime in the BL2 experiment?
 
-I studied this question as part of my PhD research at Tulane University, working on the BL2 neutron lifetime experiment at the National Institute of Standards and Technology (NIST). This is the Igor Pro edition of my [Python proton trap simulator](https://github.com/ripan711/proton-trap-simulator-python). It grew out of the trap procedure I wrote in Igor in September 2023.
+I studied this question as part of my PhD research at Tulane University, working on the BL2 neutron lifetime experiment at the National Institute of Standards and Technology (NIST).
 
-A free neutron lives for about 880 seconds on average before it decays into a proton, an electron and an electron antineutrino. BL2 sends a cold neutron beam through a segmented quasi-Penning trap and counts the decay protons that stay inside. If every added electrode lengthened the trap by the same effective amount, the ratio of proton to neutron counts would rise along a straight line. The real trap bends that line slightly. The magnetic field weakens near the ends, the beam spreads as it travels, and no two electrodes are cut to exactly the same length. That departure is the **trap nonlinearity**.
+A free neutron is unstable and decays into a proton, an electron, and an electron antineutrino with a mean lifetime of about 880 seconds. The BL2 experiment measures this lifetime by passing a cold neutron beam through a segmented quasi-Penning trap, counting the trapped decay protons, and determining the number of neutrons within a well-defined decay volume. Ideally, the ratio of proton to neutron count rates should increase linearly with trap length. However, small magnetic field variations near the ends of the trap, finite neutron beam divergence, and slight variations in electrode and spacer dimensions cause departures from this linear relationship, known as **trap nonlinearity**.
 
-This package follows simulated protons through the Mark II and Mark III traps, one decay at a time, and compares each trap length with an ideal trap. Everything runs from a single Igor panel.
+I developed this Igor Pro package to calculate those departures and the neutron lifetime corrections that follow from them, for both the Mark II and Mark III traps. It is based on the trap procedure I wrote in Igor in September 2023. A single panel controls the trap geometry, the end voltages, the beam and the magnetic field, runs the Monte Carlo simulation and draws the results. There is also a [Python edition](https://github.com/ripan711/proton-trap-simulator-python) with a Streamlit dashboard.
 
-![The Igor panel after a length scan of the Mark II trap from three to ten grounded electrodes](docs/screenshots/length-scan.png)
+[Screenshots](docs/Screenshots.md) · [Using the panel](docs/Panel.md) · [Equations and assumptions](METHODS.md) · [Numerical checks](docs/Checks.md)
 
-[Screenshot tour](docs/Screenshots.md) · [Using the panel](docs/Panel.md) · [Equations and assumptions](METHODS.md) · [Numerical checks](docs/Checks.md)
+![Igor panel with a length scan of the Mark II trap from three to ten grounded electrodes](docs/screenshots/length-scan.png)
 
-The magnetic field and beam image in this repository are **synthetic**. The Mark II electrode dimensions are the published ones from Nico et al. (2005). The numbers below show how the simulation behaves. They are not experimental lifetime results. Every graph on this page comes straight from Igor.
+## At a glance
 
-## Start with the beam
-
-Every simulated proton begins somewhere inside the neutron beam, so the first job is a clean picture of that beam. The image sits on a background that slopes across the detector. I fit a plane to the border of the image and subtract it.
-
-| Fitted background | Beam after subtraction |
+| Part | What is in it |
 | --- | --- |
-| [![Sloping background plane fitted to the beam image](docs/screenshots/beam-background.png)](docs/screenshots/beam-background.png) | [![Two-dimensional beam image after background subtraction](docs/screenshots/corrected-beam.png)](docs/screenshots/corrected-beam.png) |
+| Physics | Bertram solution for the electric potential, a mapped magnetic field, the neutron decay recoil spectrum and guiding-center motion with fourth-order Runge-Kutta steps |
+| Traps | Mark II with 16 electrodes and Mark III with 12, with nominal or individual electrode lengths |
+| Study cases | Eleven combinations of field, beam profile, divergence and electrode lengths, so their effects can be compared |
+| End voltages | Set separately for the door and the mirror |
+| Graphs | 31 graph views and five 3D scenes, all drawn in Igor |
+| Records | Seed, geometry and settings saved in a run log for every calculation |
+| Tests | 86 numerical checks that run from the Igor menu |
+| Code | More than 4,200 lines in one procedure file |
 
-What remains is averaged in rings around the center. That profile decides how far from the axis a proton is born. The neutron decay spectrum decides how much energy it gets, up to about 751 eV.
+## One run from start to finish
 
-| Beam intensity against radius | Proton recoil energy |
-| --- | --- |
-| [![Mean beam intensity against radius](docs/screenshots/radial-profile.png)](docs/screenshots/radial-profile.png) | [![Recoil energy spectrum of protons from neutron decay](docs/screenshots/recoil-spectrum.png)](docs/screenshots/recoil-spectrum.png) |
-
-## Add the magnet and the electrodes
-
-The field holds near 4.57 T through most of the trap and drops toward the ends. Watch the lines on the right close in as the field grows stronger.
-
-| Field along the axis | Field lines |
-| --- | --- |
-| [![Magnetic field magnitude along the axis](docs/screenshots/field-magnitude.png)](docs/screenshots/field-magnitude.png) | [![Nine magnetic field lines through the trap](docs/screenshots/field-lines.png)](docs/screenshots/field-lines.png) |
-
-Three electrodes at each end sit at 800 V and make two hills. A proton born in the middle of the valley between them does not have enough energy to climb out.
-
-<p align="center"><img src="docs/screenshots/potential-3d.png" width="680" alt="Electrostatic potential of the Mark II trap drawn in three dimensions"></p>
-
-## Release ten thousand protons
-
-I grounded five electrodes and released 10,000 protons along 400 mm of beam. In the first picture each dot is one decay. The second looks straight down the beam, and darker red means more decays in the same spot.
-
-<p align="center"><img src="docs/screenshots/births-3d.png" width="720" alt="Birth positions in three dimensions"></p>
-
-<p align="center"><img src="docs/screenshots/birth-plane.png" width="520" alt="Birth positions in the transverse plane"></p>
+I used the Mark II dimensions from [Nico et al.](Nico2005.tsv) with five grounded electrodes and 800 V on both ends. Case 5 samples a divergent beam and follows the calculated magnetic field. The public example uses **synthetic field maps and a synthetic beam image**. The count below illustrates the simulation and carries no experimental lifetime result.
 
 | Decay vertices | Trapped | Escaped upstream | Escaped downstream | Unresolved | Trapped fraction |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 10,000 | 3,294 | 2,139 | 4,567 | 0 | 0.3294 ± 0.0047 |
 
-Where a proton is born decides most of its fate. These are the protons that escaped. The empty band is the trap.
+<p align="center"><a href="docs/screenshots/births-3d.png"><img src="docs/screenshots/births-3d.png" width="720" alt="Birth positions of 10,000 protons in three dimensions"></a></p>
 
-![Birth positions of escaped protons, with an empty band between about 190 and 300 mm](docs/screenshots/births-escaped.png)
+Each point is the place where one of the 10,000 protons was born. The transverse scale is enlarged.
 
-These are the ones that stayed. The axis is zoomed in on the trap and its edges.
+All the graphs on this page were made in Igor.
 
-![Birth positions of trapped protons, thinning out below 185 mm and above 315 mm](docs/screenshots/births-trapped.png)
+## How the simulation works
 
-The two pictures overlap at the edges of that band. A proton born on the slope of a hill already carries some electric potential energy, so its recoil energy and direction decide whether it gets out. This is where the straight line starts to bend.
+### Build the trap
 
-## Follow one that got away
+Three electrodes at each end sit at 800 V and the five between them are grounded. This makes a flat valley with a hill on either side. The upstream hill is the door and the downstream one is the mirror. A proton from neutron decay has at most 751 eV, so one born on the valley floor cannot climb out.
 
-Event 1 was born on top of the mirror. It rolled into the valley, crossed it, climbed the door with about 145 eV to spare and left 0.86 microseconds later.
+<p align="center"><a href="docs/screenshots/potential-3d.png"><img src="docs/screenshots/potential-3d.png" width="680" alt="Electrostatic potential of the Mark II trap in three dimensions"></a></p>
 
-![Guiding center position of event 1 against time](docs/screenshots/guiding-center-path.png)
+The magnetic field keeps the protons close to the axis. It stays near 4.57 T through the trap and falls toward both ends of the map. The field lines on the right spread apart where the field is weaker.
 
-The parallel and electric energies trade places on the way, while the total stays flat.
+| Field along the axis | Field lines |
+| --- | --- |
+| [![Magnetic field magnitude along the axis](docs/screenshots/field-magnitude.png)](docs/screenshots/field-magnitude.png) | [![Nine magnetic field lines through the trap](docs/screenshots/field-lines.png)](docs/screenshots/field-lines.png) |
 
-![Total, parallel, transverse and electric energy of event 1 against time](docs/screenshots/energy-balance.png)
+### Find where the protons start
 
-The [screenshot tour](docs/Screenshots.md) has the rest, including the settings window and the run log.
+A proton starts where a neutron decays, so the beam image sets the starting points. The image has a sloping background. I fit a plane to the border of the image and subtract it.
 
-## Run it yourself
+| Fitted background | Beam after subtraction |
+| --- | --- |
+| [![Background plane fitted to the beam image](docs/screenshots/beam-background.png)](docs/screenshots/beam-background.png) | [![Beam image after background subtraction](docs/screenshots/corrected-beam.png)](docs/screenshots/corrected-beam.png) |
+
+The corrected image is averaged in rings to get the radial profile. The program draws the starting radius from this profile and widens it with distance to include the beam divergence. The energy comes from the decay spectrum, which ends at 751 eV.
+
+| Radial profile | Proton recoil energy |
+| --- | --- |
+| [![Mean beam intensity against radius](docs/screenshots/radial-profile.png)](docs/screenshots/radial-profile.png) | [![Recoil energy spectrum for neutron decay](docs/screenshots/recoil-spectrum.png)](docs/screenshots/recoil-spectrum.png) |
+
+### Follow them through the trap
+
+The next two plots show where the escaped and trapped protons were born.
+
+![Birth positions of the escaped protons](docs/screenshots/births-escaped.png)
+
+Nearly all the protons born between 190 and 300 mm stayed in the trap, so this part of the first plot is empty.
+
+![Birth positions of the trapped protons](docs/screenshots/births-trapped.png)
+
+The second plot covers a shorter range of z. Some trapped protons were born on the inner slopes of the two hills, in the same places as some of the escaped ones. A proton born there already has electric potential energy, and whether it stays depends on its recoil energy and direction. These end regions are where the effective length of the trap is decided.
+
+The program can also follow one proton at a time. Event 1 was born on top of the mirror hill. It crossed the trap, went over the door with about 145 eV of parallel energy left and escaped upstream after 0.86 microseconds.
+
+![Energy of event 1 against time](docs/screenshots/energy-balance.png)
+
+The electric energy turns into parallel energy as the proton comes down the first hill and turns back as it goes up the second. The total stays constant, which is a useful check on the integration.
+
+### Measure the nonlinearity
+
+The length scan is the main use of the program. It covers eight trap lengths, from three to ten grounded electrodes. The door stays fixed and the mirror moves to smaller z as the trap gets longer. The result is in the panel at the top of this page. The trapped fraction rises from about 0.23 to 0.61 and the points sit close to a straight line. The small distances from the line contain the nonlinearity along with the statistical error.
+
+Each length is run again with an ideal trap, which has nominal dimensions, a line beam and a uniform field. The correction factor is the ideal trapped fraction divided by the simulated one. The factors can then be applied to measured count ratios to find the change in lifetime.
+
+The position scan keeps five electrodes grounded and moves the whole well along the magnet. This shows how much the result depends on where the trap sits in the field and the beam.
+
+![Trapped fraction for six positions of the same well](docs/screenshots/position-scan.png)
+
+With 10,000 decays per point, the error bars are about as large as the changes between neighboring points. This quick scan shows the method. A correction to a measured lifetime needs many more protons.
+
+## Run it in Igor
 
 You need Igor Pro 9.
 
 1. Download the repository and keep `BL2Trap.ipf` next to the `Inputs` folder.
 2. Start a new experiment. Open `BL2Trap.ipf` as a procedure file and compile it.
 3. Choose **Proton Trap > Run numerical checks**. The history should end with `86 of 86 checks passed`.
-4. Choose **Proton Trap > Open trap panel** and click **Load inputs**. Mark II, Case 5 and five grounded electrodes are selected for you.
-5. Set **Target** to 10000, keep **Fixed seed** at 711 and click **Run sample**.
-6. Click **Length** to scan from three to ten grounded electrodes.
+4. Choose **Proton Trap > Open trap panel** and click **Load inputs**. Mark II, Case 5 and five grounded electrodes are already selected.
+5. Set **Target** to 10000, keep **Fixed seed** at 711 and click **Run sample**. Check the unresolved count before interpreting the result.
+6. Click **Length** to scan from three to ten grounded electrodes, or **Position** to move the well.
 
-The [panel guide](docs/Panel.md) picks up from there.
+The [panel guide](docs/Panel.md) explains the other controls, the study cases and the run log.
 
-## Two ways to move the trap
+## Comparison with the Python edition
 
-**Length** holds the door still and moves the mirror farther downstream with each added electrode. Every length is also run with an ideal trap, which has nominal dimensions, a line beam and a uniform field. The correction factor is the ideal trapped fraction divided by the simulated one.
-
-**Position** keeps the well the same length and slides all of it through the magnet. If the trapped fraction changes, the location in the field and beam is responsible.
-
-![Trapped fraction as the same well is moved through six positions](docs/screenshots/position-scan.png)
-
-At 10,000 decays per point the error bars are about as large as the movement between points. This is a quick look. A correction worth quoting needs far more events.
-
-## Igor and Python side by side
-
-Both editions read the same synthetic field and beam image. Their random number generators differ, so individual protons will not match, but the trapped fractions should agree within their uncertainties.
+Both editions read the same synthetic field and beam image. They have different random generators, so compare the trapped fractions rather than individual protons.
 
 | Five grounded electrodes, 10,000 decays | Trapped fraction |
 | --- | ---: |
-| Igor Pro, this repository | 0.3294 ± 0.0047 |
+| Igor Pro | 0.3294 ± 0.0047 |
 | [Python](https://github.com/ripan711/proton-trap-simulator-python#one-run-from-start-to-finish) | 0.3343 ± 0.0047 |
 
-The difference is 0.0049 with a combined standard error of 0.0066. One setting was not identical. The Igor run stops the source at a radius of 3.31 mm, which leaves out 4.8% of the radial probability, while the Python example uses the full profile. Set **Edge (0 = full)** to zero in **Settings** to remove that limit.
+The difference is 0.0049 with a combined standard error of 0.0066. One setting was different. The Igor run limits the source to a radius of 3.31 mm, which leaves out 4.8% of the radial probability, and the Python run uses the full profile. Set **Edge (0 = full)** to zero in **Settings** to use the full profile in Igor.
 
-Use Igor when you want different voltages on the door and mirror, or when the rest of your analysis already lives there. Use Python for the browser dashboard and batch jobs.
+Use the Igor edition for a study with different voltages on the door and the mirror. The Python edition has the browser dashboard and batch commands.
 
-## What is in the repository
+## Files
 
 | File | Purpose |
 | --- | --- |
-| [BL2Trap.ipf](BL2Trap.ipf) | The whole program in one procedure file |
+| [BL2Trap.ipf](BL2Trap.ipf) | The complete Igor procedure |
 | [Inputs](Inputs) | Nine synthetic field planes and one synthetic beam image |
 | [Nico2005.tsv](Nico2005.tsv) | Published Mark II electrode and spacer lengths |
 | [METHODS.md](METHODS.md) | Geometry, potential, beam, transport and uncertainties |
 | [docs](docs) | Screenshots, panel guide and numerical checks |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | Checksums for the procedure and its inputs |
 
-The experimental beam images, original field maps and historical run tables are not included. Please keep saved results from real inputs outside this folder.
+The experimental beam images, field maps and run tables are not included. Keep saved results from real inputs outside this folder.
 
 ## Related work
 
-[Proton trap simulator in Python](https://github.com/ripan711/proton-trap-simulator-python) has the same physics with a Streamlit dashboard.
-
-[BL2 neutron lifetime analysis](https://github.com/ripan711/bl2-neutron-lifetime-analysis) turns digitizer records into proton counts and fits the lifetime.
+[BL2 neutron lifetime analysis](https://github.com/ripan711/bl2-neutron-lifetime-analysis) is my Igor package for the digitizer data. It counts the protons and fits the lifetime.
 
 ## References
 
-R. Biswas, *Precise Measurement of the Free Neutron Lifetime Using an Improved In-beam Technique*, Tulane University, 2024. Chapter 5 describes the simulation.
+R. Biswas, *Precise Measurement of the Free Neutron Lifetime Using an Improved In-beam Technique*, Tulane University, 2024. See Chapter 5 for the simulation.
 
 J. S. Nico et al., *Measurement of the neutron lifetime by counting trapped protons in a cold neutron beam*, [Physical Review C 71, 055502](https://doi.org/10.1103/PhysRevC.71.055502) (2005), Table I.
